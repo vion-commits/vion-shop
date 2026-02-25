@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vion Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Orbitron',sans-serif;
+    color:white;
+    overflow:hidden;
+    background:radial-gradient(circle at top,#040010,#000 80%);
+}
+
+/* PARTICLES */
+.particle{
+    position:absolute;
+    width:2px;height:2px;
+    background:#00ffff;
+    border-radius:50%;
+    opacity:.4;
+    animation:float 14s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
+}
+
+/* CENTER */
+.center{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+}
+
+/* LOGO */
+.logo-wrap{
+    position:relative;
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:shake .12s infinite alternate;
+}
+.ring{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:3px solid #ff00ff;
+    box-shadow:0 0 40px #ff00ff,0 0 120px red;
+    animation:spin 6s linear infinite;
+}
+.ring2{
+    position:absolute;
+    width:80%;
+    height:80%;
+    border-radius:50%;
+    border:2px solid cyan;
+    box-shadow:0 0 30px cyan,0 0 80px magenta;
+    animation:spinReverse 4s linear infinite;
+}
+.logo-text{
+    font-size:3.5rem;
+    font-weight:900;
+    letter-spacing:4px;
+    color:#ff0033;
+    text-shadow:0 0 20px red,0 0 40px magenta,0 0 80px cyan;
+    animation:glitch 1s infinite;
+}
+
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinReverse{from{transform:rotate(360deg)}to{transform:rotate(0)}}
+@keyframes glitch{0%{opacity:.7}50%{opacity:1}100%{opacity:.7}}
+@keyframes shake{from{transform:translate(0,0)}to{transform:translate(1px,1px)}}
+
+/* BUTTON */
+button{
+    margin-top:40px;
+    padding:15px 60px;
+    font-size:1.4rem;
+    background:black;
+    border:2px solid #00ffff;
+    color:#00ffff;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 0 25px #00ffff;
+    transition:.3s;
+}
+button:hover{
+    background:#00ffff;
+    color:black;
+    box-shadow:0 0 60px #00ffff;
+    transform:scale(1.1);
+}
+
+/* STORE */
+#store{display:none;min-height:100vh;text-align:center}
+#store h1{padding:30px}
+
+.neon-title{
+    color:#00ffff;
+    text-shadow:0 0 10px #00ffff,0 0 25px #7f00ff,0 0 50px #ff00ff;
+    letter-spacing:3px;
+    animation:neonPulse 2s infinite alternate;
+}
+@keyframes neonPulse{
+    from{opacity:0.8}
+    to{opacity:1}
+}
+
+.services{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:20px;
+}
+.card{
+    background:rgba(0,0,0,.7);
+    border:1px solid #00ffff;
+    border-radius:20px;
+    padding:25px;
+    width:260px;
+    box-shadow:0 0 20px #00ffff;
+    transition:.3s;
+}
+.card:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 60px magenta;
+}
+
+.price{color:#00ff9d;font-size:1.4rem;margin-top:10px}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#25D366;
+    color:white;
+    padding:15px 30px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:1.2rem;
+    box-shadow:0 0 20px #25D366;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{
+    from{transform:translateX(-50%) scale(1)}
+    to{transform:translateX(-50%) scale(1.1)}
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 20px;
+    background:black;
+    color:#00ffff;
+    border:2px solid #00ffff;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 0 15px #00ffff;
+}
+.music-btn:hover{background:#00ffff;color:black}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<div id="welcome" class="center">
+    <div class="logo-wrap">
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="logo-text">VION</div>
+    </div>
+    <h1>WELCOME TO VION'S E-STORE</h1>
+    <button onclick="enterStore()">ENTER</button>
+</div>
+
+<div id="store">
+    <h1 class="neon-title">PREMIUM DIGITAL SERVICES</h1>
+
+    <div class="services">
+        <div class="card">
+            <h2>Random Hits</h2>
+            <div class="price">₹5 / unit</div>
+        </div>
+
+        <div class="card">
+            <h2>International Numbers</h2>
+            <div class="price">₹80</div>
+        </div>
+
+        <div class="card">
+            <h2>Instagram Followers</h2>
+            <p>(Non-Drop)</p>
+            <div class="price">₹75 / 1k</div>
+        </div>
+
+        <div class="card">
+            <h2>Instagram Likes</h2>
+            <p>Cheap</p>
+            <div class="price">Best Price</div>
+        </div>
+    </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/84522481751" target="_blank">DM on WhatsApp</a>
+
+<script>
+function enterStore(){
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("store").style.display="block";
+}
+
+/* PARTICLES */
+for(let i=0;i<80;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(8+Math.random()*10)+"s";
+    p.style.opacity=Math.random();
+    document.body.appendChild(p);
+}
+
+/* MELODIC CUTE MUSIC */
+let audioCtx;
+let notes=[261.63,293.66,329.63,392,440,392,329.63,293.66];
+let index=0;
+let interval;
+let playing=false;
+
+function playNote(freq){
+    let osc=audioCtx.createOscillator();
+    let env=audioCtx.createGain();
+    osc.type="triangle";
+    osc.frequency.value=freq;
+
+    env.gain.setValueAtTime(0,audioCtx.currentTime);
+    env.gain.linearRampToValueAtTime(0.05,audioCtx.currentTime+0.1);
+    env.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.8);
+
+    osc.connect(env);
+    env.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime+1);
+}
+
+function toggleMusic(){
+    if(!audioCtx){
+        audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    }
+    if(!playing){
+        interval=setInterval(()=>{
+            playNote(notes[index]);
+            index=(index+1)%notes.length;
+        },700);
+        playing=true;
+    }else{
+        clearInterval(interval);
+        playing=false;
+    }
+}
+</script>
+
+</body>
+</html>
